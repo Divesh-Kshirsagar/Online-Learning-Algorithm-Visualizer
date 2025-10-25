@@ -109,7 +109,7 @@ export function ArrayVisualizer({
         height={height}
         className="border border-border rounded-lg bg-background"
       />
-      <div className="flex gap-4 text-sm">
+      <div className="flex flex-wrap gap-4 text-sm justify-center">
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 bg-slate-400 rounded" />
           <span>Default</span>
@@ -129,6 +129,14 @@ export function ArrayVisualizer({
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 bg-violet-500 rounded" />
           <span>Pivot</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="w-4 h-4 bg-blue-500 rounded" />
+          <span>Current</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="w-4 h-4 bg-pink-500 rounded" />
+          <span>Pointers</span>
         </div>
       </div>
     </div>

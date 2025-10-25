@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
 import { GraphVisualizer } from "@/components/visualizers/GraphVisualizer";
 import { PlaybackControls } from "@/components/visualizers/PlaybackControls";
 import { dijkstraGenerator } from "@/lib/algorithms/dijkstra";
@@ -12,6 +13,7 @@ import { useVisualizerPlayback } from "@/hooks/use-visualizer-playback";
 import { generateWeightedGraph } from "@/lib/visualizers/graphHelpers";
 
 export default function DijkstraPage() {
+  const [nodeCount, setNodeCount] = useState(8);
   const [graph, setGraph] = useState(() => generateWeightedGraph(8, 760, 460));
   const [startNode, setStartNode] = useState("A");
   const [targetNode, setTargetNode] = useState("H");
@@ -23,10 +25,19 @@ export default function DijkstraPage() {
   const playback = useVisualizerPlayback({ generatorFn });
 
   function handleRegenerateGraph() {
-    const newGraph = generateWeightedGraph(8, 760, 460);
+    const newGraph = generateWeightedGraph(nodeCount, 760, 460);
     setGraph(newGraph);
     setStartNode("A");
-    setTargetNode("H");
+    setTargetNode(nodeCount >= 8 ? "H" : "A");
+  }
+
+  function handleNodeCountChange(value: number[]) {
+    const count = value[0];
+    setNodeCount(count);
+    const newGraph = generateWeightedGraph(count, 760, 460);
+    setGraph(newGraph);
+    setStartNode("A");
+    setTargetNode(count >= 8 ? "H" : "A");
   }
 
   const nodeIds = graph.nodes.map((n) => n.id);
@@ -83,6 +94,22 @@ export default function DijkstraPage() {
               <CardDescription>Configure the shortest path search</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="node-count">Number of Nodes: {nodeCount}</Label>
+                <Slider
+                  id="node-count"
+                  min={5}
+                  max={20}
+                  step={1}
+                  value={[nodeCount]}
+                  onValueChange={handleNodeCountChange}
+                  className="w-full"
+                />
+                <p className="text-xs text-muted-foreground">
+                  Adjust the number of nodes in the graph (5-20)
+                </p>
+              </div>
+
               <div className="space-y-2">
                 <Label htmlFor="start-node">Start Node</Label>
                 <Select value={startNode} onValueChange={setStartNode}>

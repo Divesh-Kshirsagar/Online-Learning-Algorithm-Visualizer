@@ -38,7 +38,7 @@ export default function ArrayVisualizersPage() {
       icon: Search,
       complexity: "O(log n)",
       difficulty: "Beginner",
-      implemented: false,
+      implemented: true,
     },
   ];
 

@@ -10,7 +10,7 @@ interface UseVisualizerPlaybackProps {
 
 export function useVisualizerPlayback({
   generatorFn,
-  initialSpeed = 250,
+  initialSpeed = 1,
 }: UseVisualizerPlaybackProps) {
   const [steps, setSteps] = useState<ArrayStep[]>([]);
   const [currentStep, setCurrentStep] = useState(0);
@@ -18,6 +18,12 @@ export function useVisualizerPlayback({
   const [speed, setSpeed] = useState(initialSpeed);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const generatorFnRef = useRef(generatorFn);
+
+  // Convert speed multiplier to interval delay (inverse relationship)
+  // Speed 0.5x = 500ms, 1x = 250ms, 2x = 125ms, 3x = 83ms
+  const getIntervalDelay = (speedMultiplier: number) => {
+    return Math.floor(250 / speedMultiplier);
+  };
 
   // Update ref when generator function changes
   useEffect(() => {
@@ -59,7 +65,7 @@ export function useVisualizerPlayback({
           }
           return prev + 1;
         });
-      }, speed);
+      }, getIntervalDelay(speed));
     } else {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);

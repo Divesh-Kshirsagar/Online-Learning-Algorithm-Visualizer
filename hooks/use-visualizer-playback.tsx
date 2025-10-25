@@ -1,18 +1,18 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { PlaybackState, ArrayStep, AlgorithmGenerator } from "@/types/visualizer";
+import { PlaybackState, VisualizerStep, AlgorithmGenerator } from "@/types/visualizer";
 
-interface UseVisualizerPlaybackProps {
-  generatorFn: () => AlgorithmGenerator<ArrayStep>;
+interface UseVisualizerPlaybackProps<T extends VisualizerStep> {
+  generatorFn: () => AlgorithmGenerator<T>;
   initialSpeed?: number;
 }
 
-export function useVisualizerPlayback({
+export function useVisualizerPlayback<T extends VisualizerStep>({
   generatorFn,
   initialSpeed = 1,
-}: UseVisualizerPlaybackProps) {
-  const [steps, setSteps] = useState<ArrayStep[]>([]);
+}: UseVisualizerPlaybackProps<T>) {
+  const [steps, setSteps] = useState<T[]>([]);
   const [currentStep, setCurrentStep] = useState(0);
   const [playbackState, setPlaybackState] = useState<PlaybackState>("idle");
   const [speed, setSpeed] = useState(initialSpeed);
@@ -33,7 +33,7 @@ export function useVisualizerPlayback({
   // Generate all steps when generator function changes
   useEffect(() => {
     const generator = generatorFnRef.current();
-    const allSteps: ArrayStep[] = [];
+    const allSteps: T[] = [];
     for (const step of generator) {
       allSteps.push(step);
     }

@@ -23,7 +23,7 @@ export default function TreeVisualizersPage() {
       icon: Route,
       complexity: "O(n)",
       difficulty: "Beginner",
-      implemented: false,
+      implemented: true,
     },
     {
       title: "AVL Tree",

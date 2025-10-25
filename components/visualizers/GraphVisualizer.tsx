@@ -159,51 +159,7 @@ export function GraphVisualizer({
       }
     });
 
-    // Draw queue/stack if present
-    if (step.queue && step.queue.length > 0) {
-      drawDataStructure(ctx, "Queue", step.queue, 20, height - 80, "#3b82f6");
-    }
-    if (step.stack && step.stack.length > 0) {
-      drawDataStructure(ctx, "Stack", step.stack, 20, height - 80, "#8b5cf6");
-    }
   }, [step, width, height]);
-
-  function drawDataStructure(
-    ctx: CanvasRenderingContext2D,
-    label: string,
-    items: string[],
-    x: number,
-    y: number,
-    color: string
-  ) {
-    // Draw label
-    ctx.fillStyle = "#475569";
-    ctx.font = "12px sans-serif";
-    ctx.textAlign = "left";
-    ctx.fillText(`${label}: [`, x, y);
-
-    // Draw items
-    let offsetX = x + ctx.measureText(`${label}: [`).width + 5;
-    items.forEach((item, index) => {
-      ctx.fillStyle = color;
-      ctx.fillRect(offsetX, y - 12, 30, 16);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 12px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(item, offsetX + 15, y - 4);
-
-      offsetX += 35;
-      if (index < items.length - 1) {
-        ctx.fillStyle = "#475569";
-        ctx.textAlign = "left";
-        ctx.fillText(",", offsetX - 30, y);
-      }
-    });
-
-    ctx.fillStyle = "#475569";
-    ctx.textAlign = "left";
-    ctx.fillText("]", offsetX, y);
-  }
 
   return (
     <div className="flex flex-col items-center gap-4">
@@ -213,6 +169,33 @@ export function GraphVisualizer({
         height={height}
         className="border border-border rounded-lg bg-background"
       />
+      
+      {/* Operation History - Queue/Stack */}
+      {((step?.queue && step.queue.length > 0) || (step?.stack && step.stack.length > 0)) && (
+        <div className="w-full border border-border rounded-lg bg-background p-4">
+          <h3 className="text-sm font-semibold mb-2">
+            {step?.queue ? "Queue Operations (FIFO)" : "Stack Operations (LIFO)"}
+          </h3>
+          <div className="flex gap-2 overflow-x-auto pb-2">
+            {(step?.queue || step?.stack)?.map((item, index) => (
+              <div
+                key={index}
+                className={`flex-shrink-0 px-3 py-2 rounded ${
+                  step?.queue ? "bg-blue-500" : "bg-purple-500"
+                } text-white font-bold text-sm min-w-[40px] text-center`}
+              >
+                {item}
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground mt-2">
+            {step?.queue 
+              ? `Current queue state: ${step.queue.length} node(s) waiting to be processed`
+              : `Current stack state: ${step.stack?.length || 0} node(s) to explore`
+            }
+          </p>
+        </div>
+      )}
       <div className="flex flex-wrap gap-4 text-sm justify-center">
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 bg-slate-600 rounded-full border-2 border-slate-300" />

@@ -1,0 +1,160 @@
+import {
+  LayoutDashboard,
+  BookOpen,
+  Network,
+  Grid3x3,
+  Workflow,
+  Table2,
+  Binary,
+  type LucideIcon,
+} from "lucide-react";
+
+export interface NavSubItem {
+  title: string;
+  url: string;
+  icon?: LucideIcon;
+  isActive?: boolean;
+  items?: NavSubItem[];
+  isComingSoon?: boolean;
+}
+
+export interface NavMainItem {
+  title: string;
+  url: string;
+  icon: LucideIcon;
+  isActive?: boolean;
+  items?: NavSubItem[];
+  isComingSoon?: boolean;
+}
+
+export interface NavGroup {
+  id: number;
+  label?: string;
+  items: NavMainItem[];
+}
+
+export const sidebarItems: NavGroup[] = [
+  {
+    id: 1,
+    label: "Main",
+    items: [
+      {
+        title: "Dashboard",
+        url: "/dashboard/visualizers",
+        icon: LayoutDashboard,
+      },
+    ],
+  },
+  {
+    id: 2,
+    label: "Data Structures",
+    items: [
+      {
+        title: "Array Visualizers",
+        url: "/dashboard/visualizers/array",
+        icon: Grid3x3,
+        items: [
+          {
+            title: "Bubble Sort",
+            url: "/dashboard/visualizers/array/bubble-sort",
+          },
+          {
+            title: "Quick Sort",
+            url: "/dashboard/visualizers/array/quick-sort",
+          },
+          {
+            title: "Merge Sort",
+            url: "/dashboard/visualizers/array/merge-sort",
+          },
+          {
+            title: "Binary Search",
+            url: "/dashboard/visualizers/array/binary-search",
+          },
+        ],
+      },
+      {
+        title: "Graph Visualizers",
+        url: "/dashboard/visualizers/graph",
+        icon: Network,
+        items: [
+          {
+            title: "BFS",
+            url: "/dashboard/visualizers/graph/bfs",
+          },
+          {
+            title: "DFS",
+            url: "/dashboard/visualizers/graph/dfs",
+          },
+          {
+            title: "Dijkstra",
+            url: "/dashboard/visualizers/graph/dijkstra",
+          },
+          {
+            title: "A* Pathfinding",
+            url: "/dashboard/visualizers/graph/astar",
+          },
+        ],
+      },
+      {
+        title: "Tree Visualizers",
+        url: "/dashboard/visualizers/tree",
+        icon: Workflow,
+        items: [
+          {
+            title: "Binary Search Tree",
+            url: "/dashboard/visualizers/tree/bst",
+          },
+          {
+            title: "AVL Tree",
+            url: "/dashboard/visualizers/tree/avl",
+          },
+          {
+            title: "Heap",
+            url: "/dashboard/visualizers/tree/heap",
+          },
+        ],
+      },
+      {
+        title: "Maze Visualizers",
+        url: "/dashboard/visualizers/maze",
+        icon: Binary,
+        items: [
+          {
+            title: "Recursive Backtracker",
+            url: "/dashboard/visualizers/maze/recursive-backtracker",
+          },
+          {
+            title: "Prim's Algorithm",
+            url: "/dashboard/visualizers/maze/prims",
+          },
+        ],
+      },
+      {
+        title: "Table Visualizers",
+        url: "/dashboard/visualizers/table",
+        icon: Table2,
+        items: [
+          {
+            title: "Hash Table",
+            url: "/dashboard/visualizers/table/hash-table",
+          },
+          {
+            title: "Collision Resolution",
+            url: "/dashboard/visualizers/table/collision",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 3,
+    label: "Learning",
+    items: [
+      {
+        title: "Blogs",
+        url: "/dashboard/blogs",
+        icon: BookOpen,
+      },
+    ],
+  },
+];

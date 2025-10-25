@@ -20,7 +20,7 @@ export default function ArrayVisualizersPage() {
       icon: Zap,
       complexity: "O(n log n)",
       difficulty: "Intermediate",
-      implemented: false,
+      implemented: true,
     },
     {
       title: "Merge Sort",

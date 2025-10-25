@@ -4,9 +4,10 @@ import { Play, Pause, SkipBack, SkipForward, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { PlaybackState } from "@/types/visualizer";
+import { Dispatch, SetStateAction } from "react";
 
 interface PlaybackControlsProps {
-  state: PlaybackState;
+  playbackState: PlaybackState;
   currentStep: number;
   totalSteps: number;
   speed: number;
@@ -15,12 +16,12 @@ interface PlaybackControlsProps {
   onReset: () => void;
   onStepForward: () => void;
   onStepBackward: () => void;
-  onSpeedChange: (speed: number) => void;
-  onStepChange: (step: number) => void;
+  onSpeedChange: Dispatch<SetStateAction<number>>;
+  onSeek: (step: number) => void;
 }
 
 export function PlaybackControls({
-  state,
+  playbackState,
   currentStep,
   totalSteps,
   speed,
@@ -30,36 +31,15 @@ export function PlaybackControls({
   onStepForward,
   onStepBackward,
   onSpeedChange,
-  onStepChange,
+  onSeek,
 }: PlaybackControlsProps) {
-  const isPlaying = state === "playing";
-  const isFinished = state === "finished";
+  const isPlaying = playbackState === "playing";
+  const isFinished = playbackState === "finished";
   const canStepBack = currentStep > 0;
   const canStepForward = currentStep < totalSteps - 1;
 
-  // Convert speed (ms) to slider value (1-5, where 5 is fastest)
-  const speedToSlider = (ms: number) => {
-    if (ms >= 1000) return 1;
-    if (ms >= 500) return 2;
-    if (ms >= 250) return 3;
-    if (ms >= 100) return 4;
-    return 5;
-  };
-
-  // Convert slider value to speed (ms)
-  const sliderToSpeed = (value: number) => {
-    switch (value) {
-      case 1: return 1000;
-      case 2: return 500;
-      case 3: return 250;
-      case 4: return 100;
-      case 5: return 50;
-      default: return 250;
-    }
-  };
-
   const handleSpeedChange = (values: number[]) => {
-    onSpeedChange(sliderToSpeed(values[0]));
+    onSpeedChange(values[0]);
   };
 
   return (
@@ -70,7 +50,7 @@ export function PlaybackControls({
           variant="outline"
           size="icon"
           onClick={onReset}
-          disabled={currentStep === 0 && state === "idle"}
+          disabled={currentStep === 0 && playbackState === "idle"}
           title="Reset"
         >
           <RotateCcw className="h-4 w-4" />
@@ -128,7 +108,7 @@ export function PlaybackControls({
           value={[currentStep]}
           max={totalSteps - 1}
           step={1}
-          onValueChange={(values) => onStepChange(values[0])}
+          onValueChange={(values) => onSeek(values[0])}
           disabled={isPlaying}
           className="w-full"
         />
@@ -138,15 +118,15 @@ export function PlaybackControls({
       <div className="flex flex-col gap-2">
         <div className="flex justify-between text-xs text-muted-foreground">
           <span>Speed</span>
-          <span>{speed}ms</span>
+          <span>{speed}x</span>
         </div>
         <div className="flex items-center gap-2">
           <span className="text-xs">Slow</span>
           <Slider
-            value={[speedToSlider(speed)]}
-            min={1}
-            max={5}
-            step={1}
+            value={[speed]}
+            min={0.5}
+            max={3}
+            step={0.5}
             onValueChange={handleSpeedChange}
             className="flex-1"
           />

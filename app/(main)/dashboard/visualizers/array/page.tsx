@@ -29,7 +29,7 @@ export default function ArrayVisualizersPage() {
       icon: TrendingUp,
       complexity: "O(n log n)",
       difficulty: "Intermediate",
-      implemented: false,
+      implemented: true,
     },
     {
       title: "Binary Search",

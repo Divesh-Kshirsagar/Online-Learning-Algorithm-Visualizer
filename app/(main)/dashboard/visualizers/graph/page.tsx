@@ -20,7 +20,7 @@ export default function GraphVisualizersPage() {
       icon: GitBranch,
       complexity: "O(V + E)",
       difficulty: "Beginner",
-      implemented: false,
+      implemented: true,
     },
     {
       title: "Dijkstra's Algorithm",
@@ -29,7 +29,7 @@ export default function GraphVisualizersPage() {
       icon: Route,
       complexity: "O((V + E) log V)",
       difficulty: "Intermediate",
-      implemented: false,
+      implemented: true,
     },
   ];
 

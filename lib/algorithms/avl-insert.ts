@@ -353,20 +353,27 @@ function rotateRight(node: TreeNode, nodes: TreeNode[], edges: TreeEdge[]): stri
   const leftChild = getChild(node.id, "left", edges, nodes);
   if (!leftChild) return node.id;
 
-  // Update edges
-  const nodeLeftEdge = edges.find(e => e.from === node.id && e.type === "left");
+  // Clean up old edges
+  const nodeLeftEdgeIdx = edges.findIndex(e => e.from === node.id && e.type === "left");
   const leftRightEdge = edges.find(e => e.from === leftChild.id && e.type === "right");
-
-  // leftChild's right becomes node's left
-  if (nodeLeftEdge) {
-    edges.splice(edges.indexOf(nodeLeftEdge), 1);
+  
+  // Remove node's left edge (to leftChild)
+  if (nodeLeftEdgeIdx !== -1) {
+    edges.splice(nodeLeftEdgeIdx, 1);
   }
   
+  // leftChild's right becomes node's left
   if (leftRightEdge) {
     const leftRightChild = nodes.find(n => n.id === leftRightEdge.to);
     edges.push({ from: node.id, to: leftRightEdge.to, type: "left", state: "default" });
     if (leftRightChild) leftRightChild.parent = node.id;
     node.left = leftRightEdge.to;
+    
+    // Remove leftChild's old right edge
+    const leftRightEdgeIdx = edges.indexOf(leftRightEdge);
+    if (leftRightEdgeIdx !== -1) {
+      edges.splice(leftRightEdgeIdx, 1);
+    }
   } else {
     node.left = undefined;
   }
@@ -389,20 +396,27 @@ function rotateLeft(node: TreeNode, nodes: TreeNode[], edges: TreeEdge[]): strin
   const rightChild = getChild(node.id, "right", edges, nodes);
   if (!rightChild) return node.id;
 
-  // Update edges
-  const nodeRightEdge = edges.find(e => e.from === node.id && e.type === "right");
+  // Clean up old edges
+  const nodeRightEdgeIdx = edges.findIndex(e => e.from === node.id && e.type === "right");
   const rightLeftEdge = edges.find(e => e.from === rightChild.id && e.type === "left");
 
-  // rightChild's left becomes node's right
-  if (nodeRightEdge) {
-    edges.splice(edges.indexOf(nodeRightEdge), 1);
+  // Remove node's right edge (to rightChild)
+  if (nodeRightEdgeIdx !== -1) {
+    edges.splice(nodeRightEdgeIdx, 1);
   }
   
+  // rightChild's left becomes node's right
   if (rightLeftEdge) {
     const rightLeftChild = nodes.find(n => n.id === rightLeftEdge.to);
     edges.push({ from: node.id, to: rightLeftEdge.to, type: "right", state: "default" });
     if (rightLeftChild) rightLeftChild.parent = node.id;
     node.right = rightLeftEdge.to;
+    
+    // Remove rightChild's old left edge
+    const rightLeftEdgeIdx = edges.indexOf(rightLeftEdge);
+    if (rightLeftEdgeIdx !== -1) {
+      edges.splice(rightLeftEdgeIdx, 1);
+    }
   } else {
     node.right = undefined;
   }
@@ -445,22 +459,40 @@ function updateParentChild(oldChild: TreeNode, newChild: string, nodes: TreeNode
 }
 
 function updateAllHeights(nodes: TreeNode[], edges: TreeEdge[]): void {
-  // Post-order traversal to update heights
+  // Post-order traversal to update heights with cycle detection
   const root = nodes.find(n => !edges.some(e => e.to === n.id));
   if (root) {
-    updateHeightsRecursive(root.id, nodes, edges);
+    const visited = new Set<string>();
+    updateHeightsRecursive(root.id, nodes, edges, visited);
   }
 }
 
-function updateHeightsRecursive(nodeId: string, nodes: TreeNode[], edges: TreeEdge[]): void {
+function updateHeightsRecursive(
+  nodeId: string, 
+  nodes: TreeNode[], 
+  edges: TreeEdge[],
+  visited: Set<string> = new Set()
+): void {
+  // Prevent infinite recursion
+  if (visited.has(nodeId)) {
+    console.warn(`Circular reference detected at node ${nodeId}`);
+    return;
+  }
+  
+  visited.add(nodeId);
+  
   const node = nodes.find(n => n.id === nodeId);
   if (!node) return;
 
   const leftChild = getChild(nodeId, "left", edges, nodes);
   const rightChild = getChild(nodeId, "right", edges, nodes);
 
-  if (leftChild) updateHeightsRecursive(leftChild.id, nodes, edges);
-  if (rightChild) updateHeightsRecursive(rightChild.id, nodes, edges);
+  if (leftChild && !visited.has(leftChild.id)) {
+    updateHeightsRecursive(leftChild.id, nodes, edges, visited);
+  }
+  if (rightChild && !visited.has(rightChild.id)) {
+    updateHeightsRecursive(rightChild.id, nodes, edges, visited);
+  }
 
   updateHeight(node, nodes, edges);
   node.balanceFactor = calculateBalanceFactor(node, nodes, edges);

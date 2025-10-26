@@ -49,6 +49,11 @@ export interface TreeStep extends VisualizerStep {
   currentValue?: number; // Value being searched/inserted/deleted
   comparisonPath?: string[]; // Path of nodes compared during operation
   rotationType?: "left" | "right" | "left-right" | "right-left";
+  arrayRepresentation?: Array<{
+    value: number;
+    index: number;
+    state: TreeNodeState;
+  }>;
 }
 
 /**

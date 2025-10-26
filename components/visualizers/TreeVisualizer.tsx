@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, memo } from "react";
 import { TreeStep, TreeNode, TreeEdge } from "@/types/tree";
 import { calculateTreeLayout } from "@/lib/visualizers/treeHelpers";
 
@@ -8,12 +8,14 @@ interface TreeVisualizerProps {
   step: TreeStep;
   width?: number;
   height?: number;
+  zoom?: number;
 }
 
-export function TreeVisualizer({
+function TreeVisualizerComponent({
   step,
   width = 800,
   height = 500,
+  zoom = 1,
 }: TreeVisualizerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -236,3 +238,19 @@ export function TreeVisualizer({
     </div>
   );
 }
+
+// Memoized export - only re-render when step changes
+export const TreeVisualizer = memo(
+  TreeVisualizerComponent,
+  (prev, next) => {
+    // Custom comparison - only re-render if these actually changed
+    return (
+      prev.step?.timestamp === next.step?.timestamp &&
+      prev.width === next.width &&
+      prev.height === next.height &&
+      prev.zoom === next.zoom
+    );
+  }
+);
+
+TreeVisualizer.displayName = "TreeVisualizer";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, memo } from "react";
 import { ArrayElement, ArrayStep } from "@/types/visualizer";
 
 interface ArrayVisualizerProps {
@@ -9,7 +9,7 @@ interface ArrayVisualizerProps {
   height?: number;
 }
 
-export function ArrayVisualizer({
+function ArrayVisualizerComponent({
   step,
   width = 800,
   height = 400,
@@ -142,3 +142,17 @@ export function ArrayVisualizer({
     </div>
   );
 }
+
+// Memoized export - prevents unnecessary re-renders
+export const ArrayVisualizer = memo(
+  ArrayVisualizerComponent,
+  (prev, next) => {
+    return (
+      prev.step?.timestamp === next.step?.timestamp &&
+      prev.width === next.width &&
+      prev.height === next.height
+    );
+  }
+);
+
+ArrayVisualizer.displayName = "ArrayVisualizer";

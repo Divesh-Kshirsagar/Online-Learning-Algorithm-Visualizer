@@ -11,26 +11,22 @@ import { PlaybackControls } from "@/components/visualizers/PlaybackControls";
 import { bstInsertGenerator } from "@/lib/algorithms/bst-insert";
 import { bstSearchGenerator } from "@/lib/algorithms/bst-search";
 import { useVisualizerPlayback } from "@/hooks/use-visualizer-playback";
-import { generateBalancedBST } from "@/lib/visualizers/treeHelpers";
+import { generateBalancedBST, calculateTreeLayout } from "@/lib/visualizers/treeHelpers";
 import { TreeNode, TreeEdge } from "@/types/tree";
+import { ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
 
 export default function BSTPage() {
-  const [nodes, setNodes] = useState<TreeNode[]>(() => {
-    const tree = generateBalancedBST();
-    return tree.nodes;
-  });
-  const [edges, setEdges] = useState<TreeEdge[]>(() => {
-    const tree = generateBalancedBST();
-    return tree.edges;
-  });
-  const [root, setRoot] = useState<string | undefined>(() => {
-    const tree = generateBalancedBST();
-    return tree.root;
-  });
+  const initialTree = generateBalancedBST();
+  const layoutedNodes = calculateTreeLayout(initialTree.nodes, initialTree.edges, initialTree.root, 760, 460);
+  
+  const [nodes, setNodes] = useState<TreeNode[]>(layoutedNodes);
+  const [edges, setEdges] = useState<TreeEdge[]>(initialTree.edges);
+  const [root, setRoot] = useState<string | undefined>(initialTree.root);
 
   const [insertValue, setInsertValue] = useState("");
   const [searchValue, setSearchValue] = useState("");
   const [activeTab, setActiveTab] = useState<"insert" | "search">("insert");
+  const [zoom, setZoom] = useState<number>(1);
 
   const insertGeneratorFn = useCallback(
     () => bstInsertGenerator(nodes, edges, root, parseInt(insertValue), 760, 460),
@@ -49,7 +45,8 @@ export default function BSTPage() {
 
   function handleGenerateTree() {
     const tree = generateBalancedBST();
-    setNodes(tree.nodes);
+    const layoutedNodes = calculateTreeLayout(tree.nodes, tree.edges, tree.root, 760, 460);
+    setNodes(layoutedNodes);
     setEdges(tree.edges);
     setRoot(tree.root);
     insertPlayback.reset();
@@ -75,6 +72,18 @@ export default function BSTPage() {
       setInsertValue("");
     }
   }
+
+  const handleZoomIn = () => {
+    setZoom(prev => Math.min(prev + 0.1, 2));
+  };
+
+  const handleZoomOut = () => {
+    setZoom(prev => Math.max(prev - 0.1, 0.3));
+  };
+
+  const handleResetZoom = () => {
+    setZoom(1);
+  };
 
   const treeSize = nodes.length;
   const treeHeight = calculateHeight(root, edges);
@@ -113,11 +122,47 @@ export default function BSTPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <TreeVisualizer
-                step={currentPlayback.currentStep || { nodes, edges, root, description: "Binary Search Tree", timestamp: Date.now() }}
-                width={800}
-                height={500}
-              />
+              {/* Zoom Controls */}
+              <div className="flex items-center justify-end gap-2 mb-2">
+                <span className="text-sm text-muted-foreground">
+                  Zoom: {Math.round(zoom * 100)}%
+                </span>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={handleZoomOut}
+                  disabled={zoom <= 0.3}
+                >
+                  <ZoomOut className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={handleResetZoom}
+                >
+                  <Maximize2 className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={handleZoomIn}
+                  disabled={zoom >= 2}
+                >
+                  <ZoomIn className="h-4 w-4" />
+                </Button>
+              </div>
+
+              {/* Scrollable container for zoom */}
+              <div className="overflow-auto border rounded-lg" style={{ maxHeight: '540px' }}>
+                <div style={{ transform: `scale(${zoom})`, transformOrigin: 'top left' }}>
+                  <TreeVisualizer
+                    step={currentPlayback.currentStep || { nodes, edges, root, description: "Binary Search Tree", timestamp: Date.now() }}
+                    width={800}
+                    height={500}
+                  />
+                </div>
+              </div>
+              
               <PlaybackControls
                 playbackState={currentPlayback.playbackState}
                 currentStep={currentPlayback.currentStepIndex}

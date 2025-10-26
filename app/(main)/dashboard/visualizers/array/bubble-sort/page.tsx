@@ -66,7 +66,7 @@ export default function BubbleSortPage() {
           </Card>
 
           <PlaybackControls
-            state={playback.playbackState}
+            playbackState={playback.playbackState}
             currentStep={playback.currentStepIndex}
             totalSteps={playback.totalSteps}
             speed={playback.speed}
@@ -76,7 +76,7 @@ export default function BubbleSortPage() {
             onStepForward={playback.stepForward}
             onStepBackward={playback.stepBackward}
             onSpeedChange={playback.setSpeed}
-            onStepChange={playback.goToStep}
+            onSeek={playback.goToStep}
           />
         </div>
 

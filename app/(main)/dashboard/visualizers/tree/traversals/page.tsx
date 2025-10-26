@@ -13,26 +13,22 @@ import {
   levelOrderTraversalGenerator,
 } from "@/lib/algorithms/tree-traversals";
 import { useVisualizerPlayback } from "@/hooks/use-visualizer-playback";
-import { generateBalancedBST } from "@/lib/visualizers/treeHelpers";
+import { generateBalancedBST, calculateTreeLayout } from "@/lib/visualizers/treeHelpers";
 import { TreeNode, TreeEdge } from "@/types/tree";
+import { ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
 
 type TraversalType = "inorder" | "preorder" | "postorder" | "levelorder";
 
 export default function TreeTraversalsPage() {
-  const [nodes, setNodes] = useState<TreeNode[]>(() => {
-    const tree = generateBalancedBST();
-    return tree.nodes;
-  });
-  const [edges, setEdges] = useState<TreeEdge[]>(() => {
-    const tree = generateBalancedBST();
-    return tree.edges;
-  });
-  const [root, setRoot] = useState<string | undefined>(() => {
-    const tree = generateBalancedBST();
-    return tree.root;
-  });
+  const initialTree = generateBalancedBST();
+  const layoutedNodes = calculateTreeLayout(initialTree.nodes, initialTree.edges, initialTree.root, 760, 460);
+  
+  const [nodes, setNodes] = useState<TreeNode[]>(layoutedNodes);
+  const [edges, setEdges] = useState<TreeEdge[]>(initialTree.edges);
+  const [root, setRoot] = useState<string | undefined>(initialTree.root);
 
   const [activeTab, setActiveTab] = useState<TraversalType>("inorder");
+  const [zoom, setZoom] = useState<number>(1);
 
   const inOrderGeneratorFn = useCallback(
     () => inOrderTraversalGenerator(nodes, edges, root, 760, 460),
@@ -70,7 +66,8 @@ export default function TreeTraversalsPage() {
 
   function handleGenerateTree() {
     const tree = generateBalancedBST();
-    setNodes(tree.nodes);
+    const layoutedNodes = calculateTreeLayout(tree.nodes, tree.edges, tree.root, 760, 460);
+    setNodes(layoutedNodes);
     setEdges(tree.edges);
     setRoot(tree.root);
     
@@ -80,6 +77,18 @@ export default function TreeTraversalsPage() {
     postOrderPlayback.reset();
     levelOrderPlayback.reset();
   }
+
+  const handleZoomIn = () => {
+    setZoom(prev => Math.min(prev + 0.1, 2));
+  };
+
+  const handleZoomOut = () => {
+    setZoom(prev => Math.max(prev - 0.1, 0.3));
+  };
+
+  const handleResetZoom = () => {
+    setZoom(1);
+  };
 
   const treeSize = nodes.length;
 
@@ -105,11 +114,47 @@ export default function TreeTraversalsPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <TreeVisualizer
-                step={currentPlayback.currentStep || { nodes, edges, root, description: "Binary Tree", timestamp: Date.now() }}
-                width={800}
-                height={500}
-              />
+              {/* Zoom Controls */}
+              <div className="flex items-center justify-end gap-2 mb-2">
+                <span className="text-sm text-muted-foreground">
+                  Zoom: {Math.round(zoom * 100)}%
+                </span>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={handleZoomOut}
+                  disabled={zoom <= 0.3}
+                >
+                  <ZoomOut className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={handleResetZoom}
+                >
+                  <Maximize2 className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={handleZoomIn}
+                  disabled={zoom >= 2}
+                >
+                  <ZoomIn className="h-4 w-4" />
+                </Button>
+              </div>
+
+              {/* Scrollable container for zoom */}
+              <div className="overflow-auto border rounded-lg" style={{ maxHeight: '540px' }}>
+                <div style={{ transform: `scale(${zoom})`, transformOrigin: 'top left' }}>
+                  <TreeVisualizer
+                    step={currentPlayback.currentStep || { nodes, edges, root, description: "Binary Tree", timestamp: Date.now() }}
+                    width={800}
+                    height={500}
+                  />
+                </div>
+              </div>
+
               <PlaybackControls
                 playbackState={currentPlayback.playbackState}
                 currentStep={currentPlayback.currentStepIndex}

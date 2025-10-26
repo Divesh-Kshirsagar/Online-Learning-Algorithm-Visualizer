@@ -6,6 +6,7 @@ import {
   Workflow,
   Table2,
   Binary,
+  Calculator,
   type LucideIcon,
 } from "lucide-react";
 
@@ -141,6 +142,42 @@ export const sidebarItems: NavGroup[] = [
           {
             title: "Collision Resolution",
             url: "/dashboard/visualizers/table/collision",
+          },
+        ],
+      },
+      {
+        title: "Dynamic Programming",
+        url: "/dashboard/visualizers/dp",
+        icon: Calculator,
+        items: [
+          {
+            title: "Fibonacci Sequence",
+            url: "/dashboard/visualizers/dp/fibonacci",
+          },
+          {
+            title: "Climbing Stairs",
+            url: "/dashboard/visualizers/dp/climbing-stairs",
+            isComingSoon: true,
+          },
+          {
+            title: "0/1 Knapsack",
+            url: "/dashboard/visualizers/dp/knapsack",
+            isComingSoon: true,
+          },
+          {
+            title: "Longest Common Subsequence",
+            url: "/dashboard/visualizers/dp/lcs",
+            isComingSoon: true,
+          },
+          {
+            title: "Edit Distance",
+            url: "/dashboard/visualizers/dp/edit-distance",
+            isComingSoon: true,
+          },
+          {
+            title: "Coin Change",
+            url: "/dashboard/visualizers/dp/coin-change",
+            isComingSoon: true,
           },
         ],
       },

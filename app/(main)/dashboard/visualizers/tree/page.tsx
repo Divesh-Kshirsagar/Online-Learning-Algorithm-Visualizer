@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { TreePine, ArrowRightLeft, Route } from "lucide-react";
+import { TreePine, ArrowRightLeft, Route, Layers } from "lucide-react";
 import Link from "next/link";
 
 export default function TreeVisualizersPage() {
@@ -32,6 +32,15 @@ export default function TreeVisualizersPage() {
       icon: ArrowRightLeft,
       complexity: "O(log n)",
       difficulty: "Advanced",
+      implemented: true,
+    },
+    {
+      title: "Binary Heap",
+      description: "Min/Max heap with insert and extract operations",
+      href: "/dashboard/visualizers/tree/heap",
+      icon: Layers,
+      complexity: "O(log n)",
+      difficulty: "Intermediate",
       implemented: true,
     },
   ];

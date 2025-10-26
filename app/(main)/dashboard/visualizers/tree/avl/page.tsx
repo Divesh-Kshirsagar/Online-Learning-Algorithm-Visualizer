@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect } from "react";
 import { TreeVisualizer } from "@/components/visualizers/TreeVisualizer";
 import { PlaybackControls } from "@/components/visualizers/PlaybackControls";
 import { useVisualizerPlayback } from "@/hooks/use-visualizer-playback";
+import { useDebounce } from "@/hooks/use-debounce";
 import { avlInsertGenerator } from "@/lib/algorithms/avl-insert";
 import { generateBalancedBST, generateSampleBST, calculateTreeLayout } from "@/lib/visualizers/treeHelpers";
 import { TreeNode, TreeEdge, TreeStep } from "@/types/tree";
@@ -23,6 +24,9 @@ export default function AVLTreePage() {
   const [inputError, setInputError] = useState<string>("");
   const [zoom, setZoom] = useState<number>(1);
   const [insertionHistory, setInsertionHistory] = useState<number[]>([]);
+
+  // Debounce input validation to reduce re-renders
+  const debouncedInput = useDebounce(inputValue, 300);
 
   const generatorFn = useCallback(() => {
     const value = parseInt(inputValue);
@@ -55,14 +59,14 @@ export default function AVLTreePage() {
 
   const playback = useVisualizerPlayback<TreeStep>({ generatorFn });
 
-  // Validate input on change
+  // Validate input with debouncing to avoid excessive re-renders
   useEffect(() => {
-    if (!inputValue.trim()) {
+    if (!debouncedInput.trim()) {
       setInputError("");
       return;
     }
 
-    const value = parseInt(inputValue);
+    const value = parseInt(debouncedInput);
     if (isNaN(value)) {
       setInputError("Please enter a valid number");
     } else if (value < 1 || value > 999) {
@@ -72,7 +76,7 @@ export default function AVLTreePage() {
     } else {
       setInputError("");
     }
-  }, [inputValue, nodes]);
+  }, [debouncedInput, nodes]);
 
   // Auto-apply insertion when playback finishes
   useEffect(() => {

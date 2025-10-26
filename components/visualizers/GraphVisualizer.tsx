@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, memo } from "react";
 import { GraphStep, GraphNode, GraphEdge } from "@/types/visualizer";
 
 interface GraphVisualizerProps {
@@ -9,7 +9,7 @@ interface GraphVisualizerProps {
   height?: number;
 }
 
-export function GraphVisualizer({
+function GraphVisualizerComponent({
   step,
   width = 800,
   height = 500,
@@ -225,3 +225,17 @@ export function GraphVisualizer({
     </div>
   );
 }
+
+// Memoized export - optimized performance
+export const GraphVisualizer = memo(
+  GraphVisualizerComponent,
+  (prev, next) => {
+    return (
+      prev.step?.timestamp === next.step?.timestamp &&
+      prev.width === next.width &&
+      prev.height === next.height
+    );
+  }
+);
+
+GraphVisualizer.displayName = "GraphVisualizer";

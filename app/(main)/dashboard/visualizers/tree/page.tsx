@@ -32,7 +32,7 @@ export default function TreeVisualizersPage() {
       icon: ArrowRightLeft,
       complexity: "O(log n)",
       difficulty: "Advanced",
-      implemented: false,
+      implemented: true,
     },
   ];
 

@@ -5,12 +5,14 @@ import { GraphStep, GraphNode, GraphEdge } from "@/types/visualizer";
 
 interface GraphVisualizerProps {
   step: GraphStep;
+  stepIndex?: number;
   width?: number;
   height?: number;
 }
 
 function GraphVisualizerComponent({
   step,
+  stepIndex = 0,
   width = 800,
   height = 500,
 }: GraphVisualizerProps) {
@@ -48,7 +50,7 @@ function GraphVisualizerComponent({
       } else if (edge.state === "visited") {
         color = "#64748b"; // slate-500
       } else if (edge.state === "path") {
-        color = "#34d399"; // emerald-400 (brighter green)
+        color = "#34d399"; // emerald-400 (brighter green)          
         width = 4;
       }
 
@@ -159,7 +161,7 @@ function GraphVisualizerComponent({
       }
     });
 
-  }, [step, width, height]);
+  }, [step, stepIndex, width, height]);
 
   return (
     <div className="flex flex-col items-center gap-4">
@@ -231,7 +233,7 @@ export const GraphVisualizer = memo(
   GraphVisualizerComponent,
   (prev, next) => {
     return (
-      prev.step?.timestamp === next.step?.timestamp &&
+      prev.stepIndex === next.stepIndex &&
       prev.width === next.width &&
       prev.height === next.height
     );

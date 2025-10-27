@@ -5,11 +5,12 @@ import { TreeStep } from "@/types/tree";
 
 interface HeapVisualizerProps {
   step: TreeStep;
+  stepIndex?: number;
   width?: number;
   height?: number;
 }
 
-export function HeapVisualizer({ step, width = 760, height = 550 }: HeapVisualizerProps) {
+export function HeapVisualizer({ step, stepIndex = 0, width = 760, height = 550 }: HeapVisualizerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -30,7 +31,7 @@ export function HeapVisualizer({ step, width = 760, height = 550 }: HeapVisualiz
     if (step.arrayRepresentation) {
       drawArrayRepresentation(ctx, step.arrayRepresentation, treeHeight + 20, width);
     }
-  }, [step, width, height]);
+  }, [step, stepIndex, width, height]);
 
   return <canvas ref={canvasRef} width={width} height={height} className="border rounded" />;
 }

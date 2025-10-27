@@ -6,6 +6,7 @@ import { calculateTreeLayout } from "@/lib/visualizers/treeHelpers";
 
 interface TreeVisualizerProps {
   step: TreeStep;
+  stepIndex?: number;
   width?: number;
   height?: number;
   zoom?: number;
@@ -13,6 +14,7 @@ interface TreeVisualizerProps {
 
 function TreeVisualizerComponent({
   step,
+  stepIndex = 0,
   width = 800,
   height = 500,
   zoom = 1,
@@ -49,7 +51,7 @@ function TreeVisualizerComponent({
     if (step.rotationType) {
       drawRotationIndicator(ctx, step.rotationType);
     }
-  }, [step, width, height]);
+  }, [step, stepIndex, width, height, zoom]);
 
   function drawEdges(ctx: CanvasRenderingContext2D, nodes: TreeNode[], edges: TreeEdge[]) {
     edges.forEach(edge => {
@@ -245,7 +247,7 @@ export const TreeVisualizer = memo(
   (prev, next) => {
     // Custom comparison - only re-render if these actually changed
     return (
-      prev.step?.timestamp === next.step?.timestamp &&
+      prev.stepIndex === next.stepIndex &&
       prev.width === next.width &&
       prev.height === next.height &&
       prev.zoom === next.zoom

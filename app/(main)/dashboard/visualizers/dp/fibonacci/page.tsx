@@ -160,6 +160,7 @@ export default function FibonacciPage() {
           <div className="flex justify-center bg-slate-950 rounded-lg p-6">
             <DPTableVisualizer
               step={currentStep}
+              stepIndex={currentStepIndex}
               width={1000}
               height={500}
               showEquation={true}

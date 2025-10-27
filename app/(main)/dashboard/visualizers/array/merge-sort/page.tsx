@@ -91,6 +91,7 @@ export default function MergeSortPage() {
             <CardContent className="space-y-4">
               <ArrayVisualizer
                 step={playback.currentStep}
+                stepIndex={playback.currentStepIndex}
                 width={800}
                 height={400}
               />

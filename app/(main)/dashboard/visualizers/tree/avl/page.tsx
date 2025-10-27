@@ -413,7 +413,12 @@ export default function AVLTreePage() {
                 </div>
               ) : (
                 <div style={{ transform: `scale(${zoom})`, transformOrigin: 'top left' }}>
-                  <TreeVisualizer step={currentStep} width={760} height={460} />
+                  <TreeVisualizer 
+                    step={currentStep} 
+                    stepIndex={playback.currentStepIndex}
+                    width={760} 
+                    height={460} 
+                  />
                 </div>
               )}
             </div>

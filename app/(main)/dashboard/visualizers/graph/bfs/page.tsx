@@ -66,6 +66,7 @@ export default function BFSPage() {
             <CardContent className="space-y-4">
               <GraphVisualizer
                 step={playback.currentStep}
+                stepIndex={playback.currentStepIndex}
                 width={800}
                 height={500}
               />

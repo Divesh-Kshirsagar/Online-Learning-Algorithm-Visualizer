@@ -157,6 +157,7 @@ export default function BSTPage() {
                 <div style={{ transform: `scale(${zoom})`, transformOrigin: 'top left' }}>
                   <TreeVisualizer
                     step={currentPlayback.currentStep || { nodes, edges, root, description: "Binary Search Tree", timestamp: Date.now() }}
+                    stepIndex={currentPlayback.currentStepIndex}
                     width={800}
                     height={500}
                   />

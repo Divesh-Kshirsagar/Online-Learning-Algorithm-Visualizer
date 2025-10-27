@@ -274,7 +274,12 @@ export default function HeapPage() {
             {/* Scrollable container for zoom */}
             <div className="overflow-auto border rounded-lg" style={{ maxHeight: '600px' }}>
               <div style={{ transform: `scale(${zoom})`, transformOrigin: 'top left' }}>
-                <HeapVisualizer step={currentStep} width={760} height={550} />
+                <HeapVisualizer 
+                  step={currentStep} 
+                  stepIndex={currentPlayback.currentStepIndex}
+                  width={760} 
+                  height={550} 
+                />
               </div>
             </div>
             

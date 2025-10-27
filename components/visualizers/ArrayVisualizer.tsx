@@ -18,41 +18,18 @@ function ArrayVisualizerComponent({
 }: ArrayVisualizerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  console.log("[ArrayVisualizer] Render:", {
-    hasStep: !!step,
-    stepIndex,
-    arrayLength: step?.array.length,
-    description: step?.description?.substring(0, 50),
-  });
-
   useEffect(() => {
-    console.log("[ArrayVisualizer] useEffect triggered - stepIndex:", stepIndex);
-    
     const canvas = canvasRef.current;
-    if (!canvas) {
-      console.error("[ArrayVisualizer] ❌ Canvas ref is null");
-      return;
-    }
-
-    if (!step) {
-      console.warn("[ArrayVisualizer] ❌ Step is null, clearing canvas");
-      const ctx = canvas.getContext("2d");
-      if (ctx) {
-        ctx.clearRect(0, 0, width, height);
-      }
-      return;
-    }
+    if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
-    if (!ctx) {
-      console.error("[ArrayVisualizer] ❌ Could not get 2D context");
-      return;
-    }
+    if (!ctx) return;
 
-    console.log("[ArrayVisualizer] ✅ Drawing step", stepIndex, "with array:", step.array);
-
-    // Clear canvas
+    // Clear canvas first
     ctx.clearRect(0, 0, width, height);
+
+    // If no step data, just leave canvas blank
+    if (!step) return;
 
     const array = step.array;
     const n = array.length;
@@ -133,18 +110,7 @@ function ArrayVisualizerComponent({
         auxY += 40;
       });
     }
-
-    console.log("[ArrayVisualizer] ✅ Canvas drawing complete");
   }, [step, stepIndex, width, height]);
-
-  if (!step) {
-    console.log("[ArrayVisualizer] Rendering fallback: No visualization data");
-    return (
-      <div className="flex items-center justify-center h-[400px] text-muted-foreground">
-        No visualization data available
-      </div>
-    );
-  }
 
   return (
     <div className="flex flex-col items-center gap-4">
@@ -154,36 +120,38 @@ function ArrayVisualizerComponent({
         height={height}
         className="border border-border rounded-lg bg-background"
       />
-      <div className="flex flex-wrap gap-4 text-sm justify-center">
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-slate-400 rounded" />
-          <span>Default</span>
+      {step && (
+        <div className="flex flex-wrap gap-4 text-sm justify-center">
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 bg-slate-400 rounded" />
+            <span>Default</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 bg-amber-500 rounded" />
+            <span>Comparing</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 bg-red-500 rounded" />
+            <span>Swapping</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 bg-green-500 rounded" />
+            <span>Sorted</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 bg-violet-500 rounded" />
+            <span>Pivot</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 bg-blue-500 rounded" />
+            <span>Current</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 bg-pink-500 rounded" />
+            <span>Pointers</span>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-amber-500 rounded" />
-          <span>Comparing</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-red-500 rounded" />
-          <span>Swapping</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-green-500 rounded" />
-          <span>Sorted</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-violet-500 rounded" />
-          <span>Pivot</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-blue-500 rounded" />
-          <span>Current</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-pink-500 rounded" />
-          <span>Pointers</span>
-        </div>
-      </div>
+      )}
     </div>
   );
 }
@@ -191,18 +159,11 @@ function ArrayVisualizerComponent({
 export const ArrayVisualizer = memo(
   ArrayVisualizerComponent,
   (prev, next) => {
-    const shouldSkip =
+    return (
       prev.stepIndex === next.stepIndex &&
       prev.width === next.width &&
-      prev.height === next.height;
-
-    console.log("[ArrayVisualizer] Memo comparison:", {
-      prevStepIndex: prev.stepIndex,
-      nextStepIndex: next.stepIndex,
-      shouldSkipRender: shouldSkip,
-    });
-
-    return shouldSkip;
+      prev.height === next.height
+    );
   }
 );
 

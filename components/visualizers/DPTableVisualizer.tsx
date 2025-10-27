@@ -5,6 +5,7 @@ import { DPStep, DPCell, Position } from "@/types/dp";
 
 interface DPTableVisualizerProps {
   step: DPStep | null;
+  stepIndex?: number;
   width?: number;
   height?: number;
   showEquation?: boolean;
@@ -14,6 +15,7 @@ interface DPTableVisualizerProps {
 
 function DPTableVisualizerComponent({
   step,
+  stepIndex = 0,
   width = 800,
   height = 600,
   showEquation = true,
@@ -315,7 +317,7 @@ function DPTableVisualizerComponent({
       ctx.fillText(item.label, legendX + legendBoxSize + 8, y + legendBoxSize / 2);
     });
 
-  }, [step, width, height, showEquation, showCallStack, is1D]);
+  }, [step, stepIndex, width, height, showEquation, showCallStack, is1D]);
 
   return (
     <canvas
@@ -330,7 +332,7 @@ export const DPTableVisualizer = memo(
   DPTableVisualizerComponent,
   (prev, next) => {
     return (
-      prev.step?.timestamp === next.step?.timestamp &&
+      prev.stepIndex === next.stepIndex &&
       prev.width === next.width &&
       prev.height === next.height &&
       prev.showEquation === next.showEquation &&

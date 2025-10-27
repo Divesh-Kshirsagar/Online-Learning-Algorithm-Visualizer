@@ -29,7 +29,6 @@ export function useVisualizerPlayback<T extends VisualizerStep>({
 
   // Generate all steps when generator function changes
   useEffect(() => {
-    console.log("[useVisualizerPlayback] Generating steps from algorithm");
     const generator = generatorFnRef.current();
     const allSteps: T[] = [];
     
@@ -37,10 +36,8 @@ export function useVisualizerPlayback<T extends VisualizerStep>({
       for (const step of generator) {
         allSteps.push(step);
       }
-      console.log("[useVisualizerPlayback] ✅ Generated", allSteps.length, "steps");
-      console.log("[useVisualizerPlayback] First step:", allSteps[0]);
     } catch (error) {
-      console.error("[useVisualizerPlayback] ❌ Error generating steps:", error);
+      console.error("Error generating steps:", error);
     }
     
     setSteps(allSteps);
@@ -58,11 +55,9 @@ export function useVisualizerPlayback<T extends VisualizerStep>({
 
   useEffect(() => {
     if (playbackState === "playing") {
-      console.log("[useVisualizerPlayback] Starting playback");
       intervalRef.current = setInterval(() => {
         setCurrentStep((prev) => {
           if (prev >= steps.length - 1) {
-            console.log("[useVisualizerPlayback] Playback finished");
             setPlaybackState("finished");
             if (intervalRef.current) {
               clearInterval(intervalRef.current);
@@ -124,12 +119,6 @@ export function useVisualizerPlayback<T extends VisualizerStep>({
   }, [steps.length]);
 
   const currentStepData = steps[currentStep] || null;
-
-  console.log("[useVisualizerPlayback] Returning:", {
-    currentStepIndex: currentStep,
-    totalSteps: steps.length,
-    hasCurrentStep: !!currentStepData,
-  });
 
   return {
     currentStep: currentStepData,

@@ -19,30 +19,35 @@ export function useVisualizerPlayback<T extends VisualizerStep>({
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const generatorFnRef = useRef(generatorFn);
 
-  // Convert speed multiplier to interval delay (inverse relationship)
-  // Speed 0.5x = 500ms, 1x = 250ms, 2x = 125ms, 3x = 83ms
   const getIntervalDelay = (speedMultiplier: number) => {
     return Math.floor(250 / speedMultiplier);
   };
 
-  // Update ref when generator function changes
   useEffect(() => {
     generatorFnRef.current = generatorFn;
   }, [generatorFn]);
 
   // Generate all steps when generator function changes
   useEffect(() => {
+    console.log("[useVisualizerPlayback] Generating steps from algorithm");
     const generator = generatorFnRef.current();
     const allSteps: T[] = [];
-    for (const step of generator) {
-      allSteps.push(step);
+    
+    try {
+      for (const step of generator) {
+        allSteps.push(step);
+      }
+      console.log("[useVisualizerPlayback] ✅ Generated", allSteps.length, "steps");
+      console.log("[useVisualizerPlayback] First step:", allSteps[0]);
+    } catch (error) {
+      console.error("[useVisualizerPlayback] ❌ Error generating steps:", error);
     }
+    
     setSteps(allSteps);
     setCurrentStep(0);
     setPlaybackState("idle");
   }, [generatorFn]);
 
-  // Clear interval on unmount
   useEffect(() => {
     return () => {
       if (intervalRef.current) {
@@ -51,12 +56,13 @@ export function useVisualizerPlayback<T extends VisualizerStep>({
     };
   }, []);
 
-  // Handle automatic playback
   useEffect(() => {
     if (playbackState === "playing") {
+      console.log("[useVisualizerPlayback] Starting playback");
       intervalRef.current = setInterval(() => {
         setCurrentStep((prev) => {
           if (prev >= steps.length - 1) {
+            console.log("[useVisualizerPlayback] Playback finished");
             setPlaybackState("finished");
             if (intervalRef.current) {
               clearInterval(intervalRef.current);
@@ -117,8 +123,16 @@ export function useVisualizerPlayback<T extends VisualizerStep>({
     }
   }, [steps.length]);
 
+  const currentStepData = steps[currentStep] || null;
+
+  console.log("[useVisualizerPlayback] Returning:", {
+    currentStepIndex: currentStep,
+    totalSteps: steps.length,
+    hasCurrentStep: !!currentStepData,
+  });
+
   return {
-    currentStep: steps[currentStep] || steps[0],
+    currentStep: currentStepData,
     currentStepIndex: currentStep,
     totalSteps: steps.length,
     playbackState,

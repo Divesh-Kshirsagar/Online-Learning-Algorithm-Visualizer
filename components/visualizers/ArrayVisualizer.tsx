@@ -28,8 +28,19 @@ function ArrayVisualizerComponent({
     // Clear canvas first
     ctx.clearRect(0, 0, width, height);
 
-    // If no step data, just leave canvas blank
-    if (!step) return;
+    // If no step data, show "Click Play to Start" message
+    if (!step) {
+      ctx.fillStyle = "#64748b";
+      ctx.font = "20px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Click Play to Start Visualization", width / 2, height / 2 - 20);
+      
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "14px sans-serif";
+      ctx.fillText("Use the controls below to begin", width / 2, height / 2 + 10);
+      return;
+    }
 
     const array = step.array;
     const n = array.length;

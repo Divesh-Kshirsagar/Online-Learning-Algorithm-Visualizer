@@ -23,6 +23,19 @@ export function HeapVisualizer({ step, stepIndex = 0, width = 760, height = 550 
     // Clear canvas
     ctx.clearRect(0, 0, width, height);
 
+    if (!step) {
+      ctx.fillStyle = "#64748b";
+      ctx.font = "20px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Click Play to Start Visualization", width / 2, height / 2 - 20);
+      
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "14px sans-serif";
+      ctx.fillText("Use the controls below to begin", width / 2, height / 2 + 10);
+      return;
+    }
+
     // Draw tree structure (top section)
     const treeHeight = height - 150;
     drawTree(ctx, step, treeHeight);

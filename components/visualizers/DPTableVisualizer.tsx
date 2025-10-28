@@ -25,7 +25,7 @@ function DPTableVisualizerComponent({
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (!canvasRef.current || !step) return;
+    if (!canvasRef.current) return;
 
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
@@ -38,6 +38,19 @@ function DPTableVisualizerComponent({
     // Clear canvas
     ctx.fillStyle = "#0f172a"; // slate-900
     ctx.fillRect(0, 0, width, height);
+
+    if (!step) {
+      ctx.fillStyle = "#64748b";
+      ctx.font = "20px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Click Play to Start Visualization", width / 2, height / 2 - 20);
+      
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "14px sans-serif";
+      ctx.fillText("Use the controls below to begin", width / 2, height / 2 + 10);
+      return;
+    }
 
     // Calculate dimensions
     const table = step.table;

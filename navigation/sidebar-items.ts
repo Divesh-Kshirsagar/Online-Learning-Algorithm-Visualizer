@@ -157,27 +157,27 @@ export const sidebarItems: NavGroup[] = [
           {
             title: "Climbing Stairs",
             url: "/dashboard/visualizers/dp/climbing-stairs",
-            isComingSoon: true,
+            // isComingSoon: true,
           },
           {
             title: "0/1 Knapsack",
             url: "/dashboard/visualizers/dp/knapsack",
-            isComingSoon: true,
+            // isComingSoon: true,
           },
           {
             title: "Longest Common Subsequence",
             url: "/dashboard/visualizers/dp/lcs",
-            isComingSoon: true,
+            // isComingSoon: true,
           },
           {
             title: "Edit Distance",
             url: "/dashboard/visualizers/dp/edit-distance",
-            isComingSoon: true,
+            // isComingSoon: true,
           },
           {
             title: "Coin Change",
             url: "/dashboard/visualizers/dp/coin-change",
-            isComingSoon: true,
+            // isComingSoon: true,
           },
         ],
       },

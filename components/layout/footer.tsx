@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Github, Twitter, Linkedin } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import { Logo } from "@/components/logo";
 
 const footerLinks = {
   product: [
@@ -36,7 +36,7 @@ export function Footer() {
           {/* Brand column */}
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center">
-              <Image src="/logo.svg" alt="OALV Logo" width={120} height={40} className="h-10 w-auto" />
+              <Logo width={120} height={40} className="h-10 w-auto" />
             </Link>
             <p className="mt-4 text-sm text-muted-foreground">
               Master algorithms through interactive visualizations. Learn by seeing how algorithms work step-by-step.

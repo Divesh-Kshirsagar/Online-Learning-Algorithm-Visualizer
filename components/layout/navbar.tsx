@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ClientAuthButton } from "@/components/client-auth-button";
+import { Logo } from "@/components/logo";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import {
   Sheet,
   SheetContent,
@@ -30,7 +31,7 @@ export function Navbar() {
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
-          <Image src="./logo.svg" alt="OALV Logo" width={120} height={40} className="h-10 w-auto" />
+          <Logo width={120} height={40} className="h-10 w-auto" />
         </Link>
 
         {/* Desktop Navigation */}
@@ -53,6 +54,9 @@ export function Navbar() {
 
         {/* Right side actions */}
         <div className="flex items-center gap-4">
+          <div className="hidden md:block">
+            <ThemeSwitcher />
+          </div>
           <ClientAuthButton />
 
           {/* Mobile menu */}
@@ -84,6 +88,9 @@ export function Navbar() {
                   );
                 })}
                 <div className="mt-4 border-t pt-4">
+                  <ThemeSwitcher />
+                </div>
+                <div className="border-t pt-4">
                   <ClientAuthButton />
                 </div>
               </div>

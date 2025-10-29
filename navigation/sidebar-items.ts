@@ -185,12 +185,32 @@ export const sidebarItems: NavGroup[] = [
   },
   {
     id: 3,
-    label: "Learning",
+    label: "Resources",
     items: [
       {
         title: "Blogs",
         url: "/dashboard/blogs",
         icon: BookOpen,
+        items: [
+          {
+            title: "All Blogs",
+            url: "/dashboard/blogs",
+          },
+          {
+            title: "My Blogs",
+            url: "/dashboard/blogs/my-blogs",
+          },
+          {
+            title: "Create Blog",
+            url: "/dashboard/blogs/new",
+          },
+          {
+            title: "Manage Blogs",
+            url: "/dashboard/blogs/manage",
+            // Note: This link is only visible to admin users
+            // Admin check is handled in the sidebar component
+          },
+        ],
       },
     ],
   },

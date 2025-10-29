@@ -7,6 +7,8 @@ import {
   Table2,
   Binary,
   Calculator,
+  CheckSquare,
+  Map,
   type LucideIcon,
 } from "lucide-react";
 
@@ -43,6 +45,16 @@ export const sidebarItems: NavGroup[] = [
         title: "Dashboard",
         url: "/dashboard/visualizers",
         icon: LayoutDashboard,
+      },
+      {
+        title: "DSA Sheet",
+        url: "/dashboard/dsa-sheet",
+        icon: CheckSquare,
+      },
+      {
+        title: "DSA Roadmap",
+        url: "/dashboard/dsa-roadmap",
+        icon: Map,
       },
     ],
   },

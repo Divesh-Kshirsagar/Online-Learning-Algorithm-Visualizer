@@ -155,6 +155,47 @@ export interface CreateUserLessonProgressInput {
   lesson_slug: string;
 }
 
+// DSA Progress Types
+export interface DSAProgress {
+  id: string;
+  user_id: string;
+  problem_id: string;
+  problem_name: string;
+  concept: string;
+  is_completed: boolean;
+  notes: string | null;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CreateDSAProgressInput {
+  user_id: string;
+  problem_id: string;
+  problem_name: string;
+  concept: string;
+  is_completed?: boolean;
+  notes?: string | null;
+}
+
+export interface UpdateDSAProgressInput {
+  is_completed?: boolean;
+  notes?: string | null;
+}
+
+export interface DSAProgressStats {
+  total_problems: number;
+  completed_problems: number;
+  completion_percentage: number;
+}
+
+export interface DSAConceptStats {
+  concept: string;
+  total: number;
+  completed: number;
+  percentage: number;
+}
+
 // Query Result Types (with joins)
 export interface BlogWithAuthor extends Blog {
   author: {

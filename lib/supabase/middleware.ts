@@ -47,6 +47,33 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const user = data?.claims;
 
+  // Define admin-only routes
+  const adminRoutes = [
+    "/dashboard/blogs/manage",
+    "/protected", // Add /protected as admin-only
+  ];
+
+  // Check if current path is an admin route
+  const isAdminRoute = adminRoutes.some((route) =>
+    request.nextUrl.pathname.startsWith(route)
+  );
+
+  // If accessing admin route, verify admin status
+  if (isAdminRoute && user) {
+    const { data: profile } = await supabase
+      .from("user_profiles")
+      .select("is_admin")
+      .eq("id", user.sub)
+      .single();
+
+    if (!profile?.is_admin) {
+      // Not an admin, redirect to dashboard
+      const url = request.nextUrl.clone();
+      url.pathname = "/dashboard/blogs";
+      return NextResponse.redirect(url);
+    }
+  }
+
   if (
     request.nextUrl.pathname !== "/" &&
     !user &&

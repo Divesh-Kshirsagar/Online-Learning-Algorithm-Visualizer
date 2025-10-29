@@ -1,6 +1,11 @@
 /**
  * Blog database queries
  * Server-side functions for blog CRUD operations
+ * 
+ * IMPORTANT: These queries require a foreign key constraint between blogs and user_profiles.
+ * Run the migration in docs/add-blogs-user-profiles-fk.sql to add the FK constraint.
+ * 
+ * The FK allows PostgREST to join: blogs.author_id -> user_profiles.id
  */
 
 import { createClient } from "@/lib/supabase/server";
@@ -28,11 +33,7 @@ export async function getPublishedBlogs(
     .select(
       `
       *,
-      author:user_profiles!author_id (
-        display_name,
-        photo_url,
-        email
-      )
+      author:user_profiles(display_name, photo_url, email)
     `,
       { count: "exact" }
     )
@@ -88,11 +89,7 @@ export async function getAllBlogs(
     .select(
       `
       *,
-      author:user_profiles!author_id (
-        display_name,
-        photo_url,
-        email
-      )
+      author:user_profiles(display_name, photo_url, email)
     `,
       { count: "exact" }
     );
@@ -147,11 +144,7 @@ export async function getBlogBySlug(slug: string): Promise<BlogWithAuthor | null
     .select(
       `
       *,
-      author:user_profiles!author_id (
-        display_name,
-        photo_url,
-        email
-      )
+      author:user_profiles(display_name, photo_url, email)
     `
     )
     .eq("slug", slug)
@@ -176,11 +169,7 @@ export async function getBlogById(id: string): Promise<BlogWithAuthor | null> {
     .select(
       `
       *,
-      author:user_profiles!author_id (
-        display_name,
-        photo_url,
-        email
-      )
+      author:user_profiles(display_name, photo_url, email)
     `
     )
     .eq("id", id)

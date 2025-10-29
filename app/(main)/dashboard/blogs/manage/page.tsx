@@ -5,7 +5,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { getAllBlogs } from "@/lib/supabase/queries/blogs";
-import { redirect } from "next/navigation";
+import { requireAdmin } from "@/lib/auth/route-protection";
 import { Metadata } from "next";
 import { BookOpen, Eye, EyeOff, Pencil, Trash2, Plus } from "lucide-react";
 import Link from "next/link";
@@ -55,25 +55,8 @@ interface AdminBlogPageProps {
 export default async function AdminBlogManagePage({
   searchParams,
 }: AdminBlogPageProps) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect("/auth/login");
-  }
-
-  // Check if user is admin
-  const { data: profile } = await supabase
-    .from("user_profiles")
-    .select("is_admin")
-    .eq("id", user.id)
-    .single();
-
-  if (!profile?.is_admin) {
-    redirect("/dashboard/blogs");
-  }
+  // Require admin access (will redirect if not admin)
+  await requireAdmin();
 
   const params = await searchParams;
   const search = params.search || "";

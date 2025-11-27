@@ -124,13 +124,16 @@ function ArrayVisualizerComponent({
   }, [step, stepIndex, width, height]);
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <canvas
-        ref={canvasRef}
-        width={width}
-        height={height}
-        className="border border-border rounded-lg bg-background"
-      />
+    <div className="flex flex-col items-center gap-4 w-full">
+      <div className="w-full flex items-center justify-center overflow-hidden">
+        <canvas
+          ref={canvasRef}
+          width={width}
+          height={height}
+          className="border border-border rounded-lg bg-background max-w-full h-auto"
+          style={{ width: '100%', height: 'auto', maxWidth: `${width}px` }}
+        />
+      </div>
       {step && (
         <div className="flex flex-wrap gap-4 text-sm justify-center">
           <div className="flex items-center gap-2">

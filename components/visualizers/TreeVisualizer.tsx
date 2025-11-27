@@ -196,13 +196,16 @@ function TreeVisualizerComponent({
   }
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <canvas
-        ref={canvasRef}
-        width={width}
-        height={height}
-        className="border border-border rounded-lg bg-background"
-      />
+    <div className="flex flex-col items-center gap-4 w-full">
+      <div className="w-full flex items-center justify-center overflow-hidden">
+        <canvas
+          ref={canvasRef}
+          width={width}
+          height={height}
+          className="border border-border rounded-lg bg-background max-w-full h-auto"
+          style={{ width: '100%', height: 'auto', maxWidth: `${width}px` }}
+        />
+      </div>
       
       {/* Current operation info */}
       {step?.currentValue !== undefined && (

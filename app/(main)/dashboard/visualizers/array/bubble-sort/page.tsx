@@ -7,9 +7,9 @@ import { useVisualizerPlayback } from "@/hooks/use-visualizer-playback";
 import { bubbleSortGenerator } from "@/lib/algorithms/bubbleSort";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
 import { Shuffle } from "lucide-react";
 
 export default function BubbleSortPage() {
@@ -107,13 +107,13 @@ export default function BubbleSortPage() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="array-size">Array Size: {arraySize}</Label>
-                <Input
+                <Slider
                   id="array-size"
-                  type="range"
-                  min="5"
-                  max="50"
-                  value={arraySize}
-                  onChange={(e) => setArraySize(Number(e.target.value))}
+                  min={5}
+                  max={50}
+                  step={1}
+                  value={[arraySize]}
+                  onValueChange={(values) => setArraySize(values[0])}
                   className="w-full"
                 />
               </div>

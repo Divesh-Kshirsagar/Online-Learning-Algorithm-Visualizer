@@ -54,7 +54,7 @@ export function NavMain({ items }: NavMainProps) {
 
   return (
     <>
-      {isPending && <LoadingOverlay message={loadingMessage} />}
+      <LoadingOverlay isLoading={isPending} message={loadingMessage} />
       {items.map((group) => (
         <SidebarGroup key={group.id}>
           {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}

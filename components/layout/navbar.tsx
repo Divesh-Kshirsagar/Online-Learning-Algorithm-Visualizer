@@ -17,9 +17,11 @@ import {
 import { useState } from "react";
 
 const navigation = [
+  { name: "Home", href: "/" },
   { name: "Visualizers", href: "/dashboard/visualizers" },
+  { name: "DSA Sheet", href: "/dashboard/dsa-sheet" },
+  { name: "DSA Roadmap", href: "/dashboard/dsa-roadmap" },
   { name: "Blogs", href: "/dashboard/blogs" },
-  { name: "About", href: "/about" },
 ];
 
 export function Navbar() {

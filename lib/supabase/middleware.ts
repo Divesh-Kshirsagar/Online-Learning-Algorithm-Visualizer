@@ -50,7 +50,6 @@ export async function updateSession(request: NextRequest) {
   // Define admin-only routes
   const adminRoutes = [
     "/dashboard/blogs/manage",
-    "/protected", // Add /protected as admin-only
   ];
 
   // Check if current path is an admin route

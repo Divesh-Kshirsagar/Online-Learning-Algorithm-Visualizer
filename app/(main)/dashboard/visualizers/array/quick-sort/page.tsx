@@ -85,7 +85,7 @@ export function PlaybackControls({
           <span>
             Step {currentStep + 1} of {totalSteps}
           </span>
-          <span>Speed: {speed}x</span>
+          <span>{Math.round((currentStep / (totalSteps - 1)) * 100)}%</span>
         </div>
         <Slider
           value={[currentStep]}
@@ -95,13 +95,23 @@ export function PlaybackControls({
           onValueChange={(value) => onSeek(value[0])}
           disabled={isPlaying}
         />
-        <Slider
-          value={[speed]}
-          min={0.5}
-          max={3}
-          step={0.5}
-          onValueChange={(value) => onSpeedChange(value[0])}
-        />
+        
+        <div className="flex justify-between text-sm text-muted-foreground pt-2">
+          <span>Speed</span>
+          <span>{speed}x</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-muted-foreground">Slow</span>
+          <Slider
+            value={[speed]}
+            min={0.5}
+            max={3}
+            step={0.5}
+            onValueChange={(value) => onSpeedChange(value[0])}
+            className="flex-1"
+          />
+          <span className="text-xs text-muted-foreground">Fast</span>
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { Network } from "lucide-react";
 
 import {
@@ -29,20 +30,20 @@ export function AppSidebar({
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
-        <div className="flex items-center gap-3 px-2 py-1">
-            <Logo
-              width={32}
-              height={32}
-              className="size-8"
-            />
-          {/* <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-            <Network className="size-4" />
-          </div> */}
+        <Link 
+          href="/dashboard" 
+          className="flex items-center gap-3 px-2 py-1 transition-opacity hover:opacity-80"
+        >
+          <Logo
+            width={32}
+            height={32}
+            className="size-8"
+          />
           <div className="grid flex-1 text-left text-sm leading-tight">
             <span className="truncate font-semibold">{APP_CONFIG.name}</span>
             <span className="truncate text-xs">{APP_CONFIG.description}</span>
           </div>
-        </div>
+        </Link>
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={sidebarItems} />

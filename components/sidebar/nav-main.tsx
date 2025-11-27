@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ChevronRight, PlusCircleIcon } from "lucide-react";
+import { useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -24,6 +25,7 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { LoadingOverlay } from "@/components/ui/loading-overlay";
 import { type NavGroup, type NavMainItem } from "@/navigation/sidebar-items";
 
 interface NavMainProps {
@@ -36,10 +38,23 @@ const IsComingSoon = () => (
 
 export function NavMain({ items }: NavMainProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const { isMobile } = useSidebar();
+  const [isPending, startTransition] = useTransition();
+  const [loadingMessage, setLoadingMessage] = useState("");
+
+  const handleNavigation = (url: string, title: string) => {
+    if (pathname === url) return; // Already on this page
+    
+    setLoadingMessage(`Loading ${title}...`);
+    startTransition(() => {
+      router.push(url);
+    });
+  };
 
   return (
     <>
+      {isPending && <LoadingOverlay message={loadingMessage} />}
       {items.map((group) => (
         <SidebarGroup key={group.id}>
           {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
@@ -52,7 +67,16 @@ export function NavMain({ items }: NavMainProps) {
                   <Collapsible key={item.title} asChild defaultOpen={isActive}>
                     <SidebarMenuItem>
                       <CollapsibleTrigger asChild>
-                        <SidebarMenuButton tooltip={item.title} isActive={isActive}>
+                        <SidebarMenuButton 
+                          tooltip={item.title} 
+                          isActive={isActive}
+                          onClick={(e) => {
+                            if (!item.items || item.items.length === 0) {
+                              e.preventDefault();
+                              handleNavigation(item.url, item.title);
+                            }
+                          }}
+                        >
                           {item.icon && <item.icon />}
                           <span>{item.title}</span>
                           {item.isComingSoon && <IsComingSoon />}
@@ -67,13 +91,12 @@ export function NavMain({ items }: NavMainProps) {
                             {item.items.map((subItem) => (
                               <SidebarMenuSubItem key={subItem.title}>
                                 <SidebarMenuSubButton
-                                  asChild
+                                  asChild={false}
                                   isActive={pathname === subItem.url}
+                                  onClick={() => handleNavigation(subItem.url, subItem.title)}
                                 >
-                                  <Link href={subItem.url}>
-                                    <span>{subItem.title}</span>
-                                    {subItem.isComingSoon && <IsComingSoon />}
-                                  </Link>
+                                  <span>{subItem.title}</span>
+                                  {subItem.isComingSoon && <IsComingSoon />}
                                 </SidebarMenuSubButton>
                               </SidebarMenuSubItem>
                             ))}

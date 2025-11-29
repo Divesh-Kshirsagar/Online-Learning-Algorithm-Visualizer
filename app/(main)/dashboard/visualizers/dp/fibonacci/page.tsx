@@ -1,5 +1,16 @@
 "use client";
 
+// TODO: Refactor to use VisualizerPageLayout with custom DPConfigPanel
+// This page has specialized UI features:
+// - Custom playback controls (different from standard)
+// - Information tabs (About, Complexity, Key Insights)
+// - 1D DP table with equation display
+// - Custom progress bar
+// Consider creating:
+// - DPConfigPanel for input configuration
+// - DPInfoTabs component for algorithm information
+// - FibonacciMetadata in lib/algorithms/metadata/dp.ts
+
 import { useState, useCallback, useMemo } from "react";
 import { DPTableVisualizer } from "@/components/visualizers/DPTableVisualizer";
 import { fibonacciDPGenerator, fibonacciInfo } from "@/lib/algorithms/dp-fibonacci";

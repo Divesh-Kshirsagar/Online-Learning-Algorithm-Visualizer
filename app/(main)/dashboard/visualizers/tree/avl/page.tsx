@@ -1,5 +1,17 @@
 "use client";
 
+// TODO: Refactor to use VisualizerPageLayout with custom AVLConfigPanel
+// This page has specialized UI features:
+// - Insert value with debounced validation
+// - Auto-apply after playback
+// - Tree statistics (nodes, height, balance factor, rotations)
+// - Insertion history display
+// - Zoom controls
+// Consider creating:
+// - AVLConfigPanel with insert/stats sections
+// - Shared TreeStatsDisplay component
+// - AVLTreeMetadata in lib/algorithms/metadata/tree.ts
+
 import { useState, useCallback, useEffect } from "react";
 import { TreeVisualizer } from "@/components/visualizers/TreeVisualizer";
 import { PlaybackControls } from "@/components/visualizers/PlaybackControls";

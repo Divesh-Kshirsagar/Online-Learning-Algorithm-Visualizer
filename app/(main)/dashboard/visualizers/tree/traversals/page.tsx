@@ -1,5 +1,12 @@
 "use client";
 
+// TODO: Refactor to use VisualizerPageLayout with custom TraversalConfigPanel
+// This page has specialized UI with tabs for different traversal types and zoom controls
+// Consider creating:
+// - TraversalConfigPanel with embedded Tabs component
+// - ZoomControls component for reuse across tree visualizers
+// - TreeTraversalMetadata in lib/algorithms/metadata/tree.ts
+
 import { useState, useCallback } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";

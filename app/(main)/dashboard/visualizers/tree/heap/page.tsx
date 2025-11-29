@@ -1,5 +1,16 @@
 "use client";
 
+// TODO: Refactor to use VisualizerPageLayout with custom HeapConfigPanel
+// This page has specialized UI features:
+// - Dual visualization (tree + array representation)
+// - Min/Max heap toggle
+// - Insert/Extract tabs with different operations
+// - Apply insertion/extraction buttons
+// - Zoom controls
+// Consider creating:
+// - HeapConfigPanel with tabs for insert/extract operations
+// - HeapMetadata in lib/algorithms/metadata/tree.ts
+
 import { useState, useCallback } from "react";
 import { HeapVisualizer } from "@/components/visualizers/HeapVisualizer";
 import { PlaybackControls } from "@/components/visualizers/PlaybackControls";

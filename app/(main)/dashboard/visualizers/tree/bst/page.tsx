@@ -8,12 +8,14 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TreeVisualizer } from "@/components/visualizers/TreeVisualizer";
 import { PlaybackControls } from "@/components/visualizers/PlaybackControls";
+import { AlgorithmInfoCard } from "@/components/visualizers/AlgorithmInfoCard";
 import { bstInsertGenerator } from "@/lib/algorithms/bst-insert";
 import { bstSearchGenerator } from "@/lib/algorithms/bst-search";
 import { useVisualizerPlayback } from "@/hooks/use-visualizer-playback";
 import { generateBalancedBST, calculateTreeLayout } from "@/lib/visualizers/treeHelpers";
 import { TreeNode, TreeEdge } from "@/types/tree";
-import { ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
+import { bstMetadata } from "@/lib/algorithms/metadata";
+import { ZoomIn, ZoomOut, Maximize2, RefreshCw, Trash2 } from "lucide-react";
 
 export default function BSTPage() {
   const initialTree = generateBalancedBST();
@@ -101,60 +103,44 @@ export default function BSTPage() {
   }
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Binary Search Tree (BST)</h1>
-        <p className="text-muted-foreground">
-          A tree data structure where left children are smaller and right children are larger
-        </p>
+    <div className="space-y-6">
+      {/* Page Header */}
+      <div>
+        <h2 className="text-3xl font-bold tracking-tight">{bstMetadata.name}</h2>
+        <p className="text-muted-foreground">{bstMetadata.description}</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Main Visualizer */}
-        <div className="lg:col-span-2 space-y-4">
+      {/* Main Content Grid */}
+      <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
+        {/* Left: Visualizer + Controls */}
+        <div className="space-y-4">
           <Card>
             <CardHeader>
               <CardTitle>Visualization</CardTitle>
               <CardDescription>
-                {currentPlayback.currentStepIndex < currentPlayback.totalSteps
-                  ? currentPlayback.currentStep?.description || "Ready"
-                  : "Operation complete"}
+                {currentPlayback.currentStep?.description || "Click Play to start"}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {/* Zoom Controls */}
-              <div className="flex items-center justify-end gap-2 mb-2">
+              <div className="flex items-center justify-end gap-2">
                 <span className="text-sm text-muted-foreground">
                   Zoom: {Math.round(zoom * 100)}%
                 </span>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={handleZoomOut}
-                  disabled={zoom <= 0.3}
-                >
+                <Button variant="outline" size="icon" onClick={handleZoomOut} disabled={zoom <= 0.3}>
                   <ZoomOut className="h-4 w-4" />
                 </Button>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={handleResetZoom}
-                >
+                <Button variant="outline" size="icon" onClick={handleResetZoom}>
                   <Maximize2 className="h-4 w-4" />
                 </Button>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={handleZoomIn}
-                  disabled={zoom >= 2}
-                >
+                <Button variant="outline" size="icon" onClick={handleZoomIn} disabled={zoom >= 2}>
                   <ZoomIn className="h-4 w-4" />
                 </Button>
               </div>
 
               {/* Scrollable container for zoom */}
-              <div className="overflow-auto border rounded-lg" style={{ maxHeight: '540px' }}>
-                <div style={{ transform: `scale(${zoom})`, transformOrigin: 'top left' }}>
+              <div className="overflow-auto border rounded-lg" style={{ maxHeight: "540px" }}>
+                <div style={{ transform: `scale(${zoom})`, transformOrigin: "top left" }}>
                   <TreeVisualizer
                     step={currentPlayback.currentStep || { nodes, edges, root, description: "Binary Search Tree", timestamp: Date.now() }}
                     stepIndex={currentPlayback.currentStepIndex}
@@ -163,32 +149,45 @@ export default function BSTPage() {
                   />
                 </div>
               </div>
-              
-              <PlaybackControls
-                playbackState={currentPlayback.playbackState}
-                currentStep={currentPlayback.currentStepIndex}
-                totalSteps={currentPlayback.totalSteps}
-                speed={currentPlayback.speed}
-                onPlay={currentPlayback.play}
-                onPause={currentPlayback.pause}
-                onStepForward={currentPlayback.stepForward}
-                onStepBackward={currentPlayback.stepBackward}
-                onReset={currentPlayback.reset}
-                onSpeedChange={currentPlayback.setSpeed}
-                onSeek={currentPlayback.goToStep}
-              />
             </CardContent>
           </Card>
+
+          <PlaybackControls
+            playbackState={currentPlayback.playbackState}
+            currentStep={currentPlayback.currentStepIndex}
+            totalSteps={currentPlayback.totalSteps}
+            speed={currentPlayback.speed}
+            onPlay={currentPlayback.play}
+            onPause={currentPlayback.pause}
+            onStepForward={currentPlayback.stepForward}
+            onStepBackward={currentPlayback.stepBackward}
+            onReset={currentPlayback.reset}
+            onSpeedChange={currentPlayback.setSpeed}
+            onSeek={currentPlayback.goToStep}
+          />
         </div>
 
-        {/* Configuration Panel */}
+        {/* Right: Config Panel + Info Card */}
         <div className="space-y-4">
+          {/* BST Operations Card - Custom for BST with tabs */}
           <Card>
             <CardHeader>
               <CardTitle>Tree Operations</CardTitle>
               <CardDescription>Perform BST operations</CardDescription>
             </CardHeader>
             <CardContent>
+              {/* Tree Stats */}
+              <div className="grid grid-cols-2 gap-2 p-3 rounded-lg bg-muted/50 mb-4">
+                <div>
+                  <p className="text-xs text-muted-foreground">Nodes</p>
+                  <p className="text-lg font-semibold">{treeSize}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Height</p>
+                  <p className="text-lg font-semibold">{treeHeight}</p>
+                </div>
+              </div>
+
               <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "insert" | "search")}>
                 <TabsList className="grid w-full grid-cols-2">
                   <TabsTrigger value="insert">Insert</TabsTrigger>
@@ -216,11 +215,7 @@ export default function BSTPage() {
                     Visualize Insert
                   </Button>
                   {insertPlayback.playbackState === "finished" && (
-                    <Button
-                      onClick={applyInsertResult}
-                      variant="outline"
-                      className="w-full"
-                    >
+                    <Button onClick={applyInsertResult} variant="outline" className="w-full">
                       Apply Insert to Tree
                     </Button>
                   )}
@@ -247,66 +242,20 @@ export default function BSTPage() {
                 </TabsContent>
               </Tabs>
 
-              <div className="pt-4 space-y-2 border-t mt-4">
-                <Button
-                  onClick={handleGenerateTree}
-                  variant="outline"
-                  className="w-full"
-                >
-                  Generate Sample Tree
+              {/* Action Buttons */}
+              <div className="flex gap-2 pt-4 border-t mt-4">
+                <Button onClick={handleGenerateTree} className="flex-1" variant="outline">
+                  <RefreshCw className="mr-2 h-4 w-4" />
+                  New Tree
                 </Button>
-                <Button
-                  onClick={handleClearTree}
-                  variant="outline"
-                  className="w-full"
-                >
-                  Clear Tree
+                <Button onClick={handleClearTree} variant="outline" size="icon">
+                  <Trash2 className="h-4 w-4" />
                 </Button>
-              </div>
-
-              <div className="pt-4 space-y-1 text-sm border-t mt-4">
-                <p><span className="font-semibold">Nodes:</span> {treeSize}</p>
-                <p><span className="font-semibold">Height:</span> {treeHeight}</p>
               </div>
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Algorithm Info</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 text-sm">
-              <div>
-                <p className="font-semibold mb-1">Time Complexity:</p>
-                <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>Best/Average: O(log n) - balanced tree</li>
-                  <li>Worst: O(n) - skewed tree</li>
-                </ul>
-              </div>
-              <div>
-                <p className="font-semibold mb-1">Space Complexity:</p>
-                <p className="text-muted-foreground">O(h) for recursion stack</p>
-              </div>
-              <div>
-                <p className="font-semibold mb-1">Properties:</p>
-                <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>Left subtree values &lt; node value</li>
-                  <li>Right subtree values &gt; node value</li>
-                  <li>No duplicate values allowed</li>
-                  <li>In-order traversal gives sorted order</li>
-                </ul>
-              </div>
-              <div>
-                <p className="font-semibold mb-1">Use Cases:</p>
-                <ul className="list-disc list-inside space-y-1 text-muted-foreground">
-                  <li>Sorted data storage</li>
-                  <li>Database indexing</li>
-                  <li>Priority queues</li>
-                  <li>Symbol tables</li>
-                </ul>
-              </div>
-            </CardContent>
-          </Card>
+          <AlgorithmInfoCard metadata={bstMetadata} defaultExpanded={["complexity"]} />
         </div>
       </div>
     </div>

@@ -1,121 +1,17 @@
 "use client";
 
-import { Dispatch, SetStateAction, useState, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArrayVisualizer } from "@/components/visualizers/ArrayVisualizer";
-import { Play, Pause, SkipForward, SkipBack, RotateCcw } from "lucide-react";
+import { PlaybackControls } from "@/components/visualizers/PlaybackControls";
 import { quickSortGenerator } from "@/lib/algorithms/quickSort";
 import { useVisualizerPlayback } from "@/hooks/use-visualizer-playback";
 
 type ArrayType = "random" | "sorted" | "reversed" | "nearly-sorted";
-export type PlaybackState = "idle" | "playing" | "paused" | "finished";
-
-export interface PlaybackControlsProps {
-  playbackState: PlaybackState;
-  currentStep: number;
-  totalSteps: number;
-  speed: number;
-  onPlay: () => void;
-  onPause: () => void;
-  onStepForward: () => void;
-  onStepBackward: () => void;
-  onReset: () => void;
-  onSpeedChange: Dispatch<SetStateAction<number>>;
-  onSeek: (step: number) => void;
-}
-
-export function PlaybackControls({
-  playbackState,
-  currentStep,
-  totalSteps,
-  speed,
-  onPlay,
-  onPause,
-  onStepForward,
-  onStepBackward,
-  onReset,
-  onSpeedChange,
-  onSeek,
-}: PlaybackControlsProps) {
-  const isPlaying = playbackState === "playing";
-  const isFinished = playbackState === "finished";
-
-  return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-center gap-2">
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={onReset}
-          disabled={currentStep === 0 && !isFinished}
-        >
-          <RotateCcw className="h-4 w-4" />
-        </Button>
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={onStepBackward}
-          disabled={currentStep === 0 || isPlaying}
-        >
-          <SkipBack className="h-4 w-4" />
-        </Button>
-        <Button
-          size="icon"
-          onClick={isPlaying ? onPause : onPlay}
-          disabled={isFinished && currentStep >= totalSteps - 1}
-        >
-          {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-        </Button>
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={onStepForward}
-          disabled={currentStep >= totalSteps - 1 || isPlaying}
-        >
-          <SkipForward className="h-4 w-4" />
-        </Button>
-      </div>
-
-      <div className="space-y-2">
-        <div className="flex justify-between text-sm text-muted-foreground">
-          <span>
-            Step {currentStep + 1} of {totalSteps}
-          </span>
-          <span>{Math.round((currentStep / (totalSteps - 1)) * 100)}%</span>
-        </div>
-        <Slider
-          value={[currentStep]}
-          min={0}
-          max={Math.max(0, totalSteps - 1)}
-          step={1}
-          onValueChange={(value) => onSeek(value[0])}
-          disabled={isPlaying}
-        />
-        
-        <div className="flex justify-between text-sm text-muted-foreground pt-2">
-          <span>Speed</span>
-          <span>{speed}x</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-muted-foreground">Slow</span>
-          <Slider
-            value={[speed]}
-            min={0.5}
-            max={3}
-            step={0.5}
-            onValueChange={(value) => onSpeedChange(value[0])}
-            className="flex-1"
-          />
-          <span className="text-xs text-muted-foreground">Fast</span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function QuickSortPage() {
   const [arraySize, setArraySize] = useState(15);

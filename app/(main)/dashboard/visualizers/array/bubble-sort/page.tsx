@@ -17,23 +17,13 @@ export default function BubbleSortPage() {
   const [arrayType, setArrayType] = useState<"random" | "sorted" | "reversed">("random");
   const [array, setArray] = useState<number[]>(() => generateArray(10, "random"));
 
-  console.log("[BubbleSortPage] Render with array:", array);
-
   // Create generator factory function
   const generatorFn = useCallback(() => {
-    console.log("[BubbleSortPage] Creating generator for array:", array);
     return bubbleSortGenerator(array);
   }, [array]);
 
   // Use playback hook
   const playback = useVisualizerPlayback({ generatorFn });
-
-  console.log("[BubbleSortPage] Playback state:", {
-    currentStepIndex: playback.currentStepIndex,
-    totalSteps: playback.totalSteps,
-    playbackState: playback.playbackState,
-    hasCurrentStep: !!playback.currentStep,
-  });
 
   function generateArray(size: number, type: "random" | "sorted" | "reversed"): number[] {
     const arr = Array.from({ length: size }, (_, i) => i + 1);
@@ -51,7 +41,6 @@ export default function BubbleSortPage() {
   }
 
   const handleGenerateArray = () => {
-    console.log("[BubbleSortPage] Generating new array");
     playback.reset();
     setArray(generateArray(arraySize, arrayType));
   };
